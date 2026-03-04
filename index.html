@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+	<title>VX BANNERS ANIMADOS</title>
+	<meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+	<style>
+		iframe,img {border: 1px solid #f3f3f3;}
+		p{ font-family: arial; font-size: 18px; color: #1f1f1f; }
+
+		/* ADICIONE ABAIXO */
+		p.disabled {
+			color: #9b9b9b;
+		}
+		iframe.disabled {
+			opacity: .45;
+			filter: grayscale(1);
+			pointer-events: none;
+		}
+	</style>
+</head>	
+
+<body bgcolor="#ffffff">
+
+<div style="text-align:center">
+
+	<!-- <p>90 x 60</p>
+	<div align="center"><iframe src="90x60/index.html" width="90" height="60" frameborder="0"></iframe></div>
+
+	<p>120 x 60</p>
+	<div align="center"><iframe src="120x60/index.html" width="120" height="60" frameborder="0"></iframe></div>
+
+	<p>120 x 600</p>
+	<div align="center"><iframe src="120x600/index.html" width="120" height="600" frameborder="0"></iframe></div>
+
+	<p>160 x 600</p>
+	<div align="center"><iframe src="160x600/index.html" width="160" height="600" frameborder="0"></iframe></div> -->
+
+	<!-- <p>300 x 250</p>
+	<div align="center"><iframe src="300x250/index.html" width="300" height="250" frameborder="0"></iframe></div> -->
+
+	<!-- <p>336 x 280</p>
+	<div align="center"><iframe src="336x280/index.html" width="336" height="280" frameborder="0"></iframe></div>
+
+	<p>320 x 480</p>
+	<div align="center"><iframe src="320x480/index.html" width="320" height="480" frameborder="0"></iframe></div>
+
+	<p>480 x 320</p>
+	<div align="center"><iframe src="480x320/index.html" width="480" height="320" frameborder="0"></iframe></div>
+
+	<p>320 x 480 - v1</p>
+	<div align="center"><iframe src="320x480_v1/index.html" width="320" height="480" frameborder="0"></iframe></div>
+
+	<p>320 x 480 - v2</p>
+	<div align="center"><iframe src="320x480_v2/index.html" width="320" height="480" frameborder="0"></iframe></div>
+
+	<p>320 x 480 - v3</p>
+	<div align="center"><iframe src="320x480_v3/index.html" width="320" height="480" frameborder="0"></iframe></div>
+
+	<p>480 x 320 - v1</p>
+	<div align="center"><iframe src="480x320_v1/index.html" width="480" height="320" frameborder="0"></iframe></div>
+
+	<p>480 x 320 - v2</p>
+	<div align="center"><iframe src="480x320_v2/index.html" width="480" height="320" frameborder="0"></iframe></div>
+
+	<p>480 x 320 - v3</p>
+	<div align="center"><iframe src="480x320_v3/index.html" width="480" height="320" frameborder="0"></iframe></div> -->
+
+	<!-- <p>320 x 50</p>
+	<div align="center"><iframe src="320x50/index.html" width="320" height="50" frameborder="0"></iframe></div> -->
+
+	<!-- <p>468 x 60</p>
+	<div align="center"><iframe src="468x60/index.html" width="468" height="60" frameborder="0"></iframe></div>
+
+	<p>728 x 90</p>
+	<div align="center"><iframe src="728x90/index.html" width="728" height="90" frameborder="0"></iframe></div> -->
+
+	<!-- <p>970 x 90</p>
+	<div align="center"><iframe src="970x90/index.html" width="970" height="90" frameborder="0"></iframe></div>
+
+	<p>970 x 150</p>
+	<div align="center"><iframe src="970x150/index.html" width="970" height="150" frameborder="0"></iframe></div> -->
+
+	<p>970 x 250</p>
+	<div align="center"><iframe src="970x250/index.html" width="970" height="250" frameborder="0"></iframe></div>
+
+	<!-- <p>1248 x 250</p>
+	<div align="center"><iframe src="1248x250/index.html" width="1248" height="250" frameborder="0"></iframe></div> -->
+
+</div>
+        
+</body>
+
+<!-- <script>
+  (function () {
+    function getLabelForIframe(iframe) {
+      // Estrutura atual: <p>...</p> seguido de <div><iframe ...></iframe></div>
+      var wrapper = iframe.parentElement; // div align="center"
+      if (!wrapper) return null;
+
+      var p = wrapper.previousElementSibling;
+      if (p && p.tagName && p.tagName.toLowerCase() === 'p') return p;
+
+      return null;
+    }
+
+    function hidePreview(iframe, labelP) {
+      // Oculta o título (<p>)
+      if (labelP) labelP.style.display = 'none';
+
+      // Oculta o wrapper (<div align="center">) que contém o iframe
+      var wrapper = iframe.parentElement;
+      if (wrapper) wrapper.style.display = 'none';
+    }
+
+    async function urlExists(url) {
+      try {
+        var r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        if (r.ok) return true;
+      } catch (e) {}
+
+      try {
+        var r2 = await fetch(url, { method: 'GET', cache: 'no-store' });
+        return r2.ok;
+      } catch (e2) {}
+
+      return false;
+    }
+
+    document.addEventListener('DOMContentLoaded', async function () {
+      var iframes = document.querySelectorAll('iframe[src]');
+      for (var i = 0; i < iframes.length; i++) {
+        var iframe = iframes[i];
+        var src = iframe.getAttribute('src');
+        var labelP = getLabelForIframe(iframe);
+
+        var ok = await urlExists(src);
+        if (!ok) hidePreview(iframe, labelP);
+      }
+    });
+  })();
+</script> -->
+
+</html>
